@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jaiyu 💘</title>
+
+<style>
+body {
+margin: 0;
+font-family: "Georgia", serif;
+background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+text-align: center;
+color: #7a0c1a;
+overflow-x: hidden;
+}
+
+.container {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.card {
+background: white;
+border-radius: 25px;
+padding: 30px 20px;
+max-width: 420px;
+width: 100%;
+box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+h1 {
+color: #b11226;
+margin-bottom: 10px;
+}
+
+p {
+font-size: 1.1em;
+}
+
+.buttons {
+margin-top: 25px;
+position: relative;
+}
+
+button {
+padding: 12px 28px;
+border: none;
+border-radius: 30px;
+font-size: 1em;
+cursor: pointer;
+transition: 0.3s;
+}
+
+#yesBtn {
+background: #e63946;
+color: white;
+}
+
+#noBtn {
+background: #f1c0c0;
+color: #7a0c1a;
+position: absolute;
+}
+
+button:hover {
+transform: scale(1.05);
+}
+
+/* Popup */
+#yesPopup {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.6);
+z-index: 999;
+align-items: center;
+justify-content: center;
+}
+
+.popupCard {
+background: white;
+padding: 30px;
+border-radius: 25px;
+max-width: 380px;
+width: 90%;
+box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.popupCard h2 {
+color: #e63946;
+}
+
+.spotify {
+margin-top: 25px;
+display: inline-block;
+padding: 12px 25px;
+background: #1DB954;
+color: white;
+text-decoration: none;
+border-radius: 25px;
+}
+
+/* Hearts */
+.heart {
+position: fixed;
+bottom: -20px;
+font-size: 20px;
+animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+to {
+transform: translateY(-120vh);
+opacity: 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+<h1>Jaiyu 💖</h1>
+<p>Happy Rose Day 🌹</p>
+<p><i>Roses for my phool 💕</i></p>
+
+<h2>Will you be my Valentine?</h2>
+
+<div class="buttons">
+<button id="yesBtn" onclick="sayYes()">YES 💘</button>
+<button id="noBtn" onmouseover="moveNo()">NO 💔</button>
+</div>
+</div>
+</div>
+
+<!-- YES POPUP -->
+<div id="yesPopup">
+<div class="popupCard">
+<h2>You said YES 😭💖</h2>
+<p>My forever just smiled.</p>
+<p><b>Happy Valentine’s Day, Jaiyu 💞</b></p>
+
+<a class="spotify" target="_blank"
+href="https://open.spotify.com/track/7eadaD2SBArRbebB9CP70X">
+Play our song 🎶
+</a>
+</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+function moveNo() {
+const x = Math.random() * 200 - 100;
+const y = Math.random() * 120 - 60;
+noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function sayYes() {
+document.getElementById("yesPopup").style.display = "flex";
+heartConfetti();
+}
+
+function heartConfetti() {
+for (let i = 0; i < 25; i++) {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+document.body.appendChild(heart);
+
+setTimeout(() => {
+heart.remove();
+}, 5000);
+}
+}
+</script>
+
+</body>
+</html>
